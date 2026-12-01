@@ -1108,9 +1108,9 @@ def build_evidence_pack(meta, claims, cards, groups, gaps, matrix, plan, budget=
               "每条贡献必须挂一条已解析指针（§/Fig./Table/公式）或结果句。"]:
         L_.append(f"- {r}")
     L_.append("")
-    L_.append("## Agent 写作任务（正式稿必须执行，不要只运行脚本）")
+    L_.append("## Agent 可选 Tier-B 增强（最多一次完整稿，不反复重生）")
     for r in [
-        "读取本包后，直接把证据约束下的自由成稿写入 /app/work/agent_draft.md；"
+        "如执行 Tier-B，读取本包后把证据约束下的自由成稿写入 /app/work/agent_draft.md；"
         "不要复制本说明，不要增加文件级标题、前言或写作过程。",
         "正文只用四个二级标题：## 1 研究背景、## 2 相关工作、"
         "## 3 研究空白、## 4 贡献；标题也可使用 case 指定的目标语言。",

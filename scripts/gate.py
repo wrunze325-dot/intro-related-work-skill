@@ -841,7 +841,7 @@ def build_rubric_selfcheck(result):
              "含合成 Tier-B 与公开 Attention 真实材料读回；不是固定案例成绩。"),
         item("reliability.usability", "可靠体验", "调用与易用性3", "implemented",
              ["SKILL.md#When to use", "SKILL.md#Workflow", "docs/USAGE.md"],
-             "一个入口支持完整论文和事实底稿，正式路径为两遍制。"),
+             "一个入口支持完整论文和事实底稿；一键主流程之外可选有界 Tier-B 增强。"),
         item("reliability.stability", "可靠体验", "运行稳定性4", "local_validated",
              ["tests/selftest_report.json", "answer.md#已执行的本地验证"],
              "覆盖完整论文、双栏 PDF、扁平材料、Tier-B 与重复读回。"),

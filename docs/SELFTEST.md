@@ -6,7 +6,7 @@
 python3 scripts/selftest.py --out /tmp/selftest
 ```
 
-最新报告：**54/54 通过**，其中 37 项正向、17 项缺陷注入；总耗时 10.87 s。原始机器报告为 `tests/selftest_report.json`，同时在 `--out` 下保留各测试工作区和导出件。
+最新报告：**54/54 通过**，其中 37 项正向、17 项缺陷注入；总耗时 10.18 s。原始机器报告为 `tests/selftest_report.json`，同时在 `--out` 下保留各测试工作区和导出件。
 
 ## 测试材料
 

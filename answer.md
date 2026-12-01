@@ -1,23 +1,21 @@
-# 写作08｜引言与相关工作写作 · Skill v1.8.0
+# 写作08｜引言与相关工作写作 · Skill v1.9.0
 
 本目录是可安装 Skill，不是三个固定案例的预制答案。`examples/` 只含明确标注的合成材料；平台评测时读取实际 `/input/case.json`、`task.md` 与论文材料，重新生成稿件及证据链。
 
 ## 最短执行路径
 
 ```bash
-# 1. 先落可恢复的早期稿与证据包，防止后续中断导致无交付
+# 一键完成解析、成稿、导出与核验，并保存 result.json
 python3 scripts/run_all.py --input /input --work /app/work --out /app/output \
-  --case /input/case.json --force-tier-a --budget-s 780
+  --case /input/case.json --budget-s 780
 
-# 2. Agent 阅读 /app/work/evidence_pack.md，自由成稿到 /app/work/agent_draft.md
-#    只写四个部分；事实句后挂 ⟦K001⟧，他人工作挂 ⟦K001@R03⟧。
-# 3. 读回 Tier-B、导出并核验
+# 可选：模型可用时阅读 evidence_pack.md，写一次 agent_draft.md 后再复核
 python3 scripts/compose.py --work /app/work
 python3 scripts/export_draft.py --work /app/work --out /app/output --case /input/case.json
 python3 scripts/gate.py --work /app/work --out /app/output --case /input/case.json
 ```
 
-正式稿默认执行一次 Tier-B 自由成稿与至多一轮局部修订；写文件、读回或模型调用失败时保留 Tier-A，并记录 `tier_b_not_completed`，不进行无界重试。完整入口、输入形态与失败处理见 `SKILL.md`，日常调用见 `docs/USAGE.md`。
+主流程恢复有效最高分 v1.5.0 的一键调用形态；模型可用时可做一次 Tier-B 自由成稿与至多一轮局部修订，但不强制为两遍制反复调用模型。写文件、读回或模型调用失败时保留已有结果并记录原因。完整入口、输入形态与失败处理见 `SKILL.md`，日常调用见 `docs/USAGE.md`。
 
 ## 五维 16 个计分点逐项核验
 
@@ -40,7 +38,7 @@ python3 scripts/gate.py --work /app/work --out /app/output --case /input/case.js
 | 可靠体验·异常处理 3 | 已实现并实测 | 错误 JSON 类型有诊断、合同名冲突不覆盖、子步骤失败落盘、空材料 failed、无效草稿有界回退；见 Failure modes |
 | 生态贡献·文档完整性 3 | 已提供 | `README.md`、USAGE、METHOD、QA、LIMITS、SELFTEST、GAIN；含依赖、版本、适用范围和维护入口 |
 | 生态贡献·资源可复用性 4 | 已提供 | 15 个 Python 脚本、5 个资源文件、合成 fixture 与 17 类缺陷注入均可复用 |
-| 生态贡献·分享推广价值 3 | 公开仓库与本地材料 | [GitHub：intro-related-work-skill](https://github.com/wrunze325-dot/intro-related-work-skill) 提供完整 v1.8.0；含合成示例、公开论文验证和失败分析，不声称必然加分 |
+| 生态贡献·分享推广价值 3 | 公开仓库与本地材料 | [GitHub：intro-related-work-skill](https://github.com/wrunze325-dot/intro-related-work-skill) 提供完整 v1.9.0；含合成示例、公开论文验证和失败分析，不声称必然加分 |
 
 ## 本版相对 v1.5.0 的实质变化
 
@@ -53,12 +51,13 @@ python3 scripts/gate.py --work /app/work --out /app/output --case /input/case.js
 - v1.7.0 将 Tier-B 限为一次成稿、至多一轮局部修；无效草稿保留 Tier-A 并显式记录，空材料根部状态修正为 `failed`。
 - v1.7.0 新增 16 点 `rubric_selfcheck`、重复读回一致性与空输入回归；英文交付的标题、四部分标题和参考文献表随目标语言本地化；未测的基础 Agent 质量增益保持 `not_measured`。
 - v1.8.0 经独立红蓝对抗修复错误 JSON 类型、合同字段名归一化冲突与子步骤异常；失败时生成带原始 `case_id`、合同字段和失败映射的 `result.json`，且不采用旧结果冒充本次成功。
+- v1.9.0 在 v1.8.0 防御性代码之上恢复 v1.5.0 的一键主流程与可选 Tier-B；该调整只降低 Agent 编排复杂度，不改变证据硬门。
 
 ## 已执行的本地验证
 
 | 验证 | 实测结果 |
 |---|---|
-| 合成完整论文完整回归 | **54/54 通过**（37 项正向 + 17 项缺陷注入），10.87 s；干净稿 H0 / R1 / S0 |
+| 合成完整论文完整回归 | **54/54 通过**（37 项正向 + 17 项缺陷注入），10.18 s；干净稿 H0 / R1 / S0 |
 | 独立红队复测 | **9/9 防线通过**；v1.7.0 的 5 个可复现突破均关闭，4 个既有防线未回退 |
 | 六种 `output_contract` 结构 | list / required / fields-as-keys / properties / nested / 中文字段名均全部 satisfied，`case_status=complete` |
 | 可靠性与映射 | 16 点映射无空证据、质量增益为 not_measured；重复读回一致；无效草稿回退；空材料 failed |

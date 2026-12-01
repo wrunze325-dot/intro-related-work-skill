@@ -68,37 +68,33 @@ Agent 正式成稿输入：`/app/work/agent_draft.md`（自由成段稿，事实
 
 1. **读合同与任务**：解析 `output_contract` 的确切字段名与层级；记录 `case_id`、语言、引用格式、
    `coverage.scope`；从 `/input/task.md` 核对受众、文体、篇幅和格式，不能用默认模板覆盖案例约束。
-2. **先落可交付兜底稿**：运行
-   `python3 scripts/run_all.py --input /input --work /app/work --out /app/output --case /input/case.json --force-tier-a --budget-s 780`。
-   这一步完成材料解析、论断准入、Tier-A 早期稿、导出和首次核验；即使后续中断，`result.json` 也已存在。
-   材料不可解析时按 Failure modes 停止，不为调用 Tier-B 编造证据。
-3. **正式稿由 Agent 自由成稿（Tier-B，默认且有界）**：完整阅读
-   `/app/work/evidence_pack.md` 中的写作任务、路线/空白/贡献地图与准入论断，再直接写
+2. **一键完成实际任务并落盘**：运行
+   `python3 scripts/run_all.py --input /input --work /app/work --out /app/output --case /input/case.json --budget-s 780`。
+   该命令依次完成材料解析、论断准入、成稿、导出和核验；默认已有四部分正文与 `result.json`。
+   材料不可解析时按 Failure modes 停止，不编造证据。
+3. **模型可用时做一次有界 Tier-B 改进**：完整阅读 `/app/work/evidence_pack.md`，直接写
    `/app/work/agent_draft.md`。只用四个二级标题（研究背景、相关工作、研究空白、贡献），
    不写文件级标题、示例说明或思考过程；使用案例指定语言。每个事实句后挂 `⟦Kxxx⟧`，
    他人工作挂 `⟦Kxxx@Rxx⟧`；不要手写原论文的 `[n]`，由 compose 生成正文可见引用。
    纯连接句/明确作者判断可不挂标记，但不得借此承载新事实。重新组织与改写，不连续复制种子句。
-   **只写一次完整稿，不反复整篇重生**；写文件或读回失败时立即保留 Tier-A 并记录原因。
-4. **读回并导出正式稿**：
+   **只写一次完整稿，不反复整篇重生**；写文件或读回失败时保留已有结果并记录原因。
+4. **读回 Tier-B 并复核**（仅当第 3 步实际写完草稿）：
    `python3 scripts/compose.py --work /app/work`，随后
-   `python3 scripts/export_draft.py --work /app/work --out /app/output --case /input/case.json`。
-   compose 解析证明标记、继承锚点/路线/贡献指针、按首次出现重编号并把引用写进正文。
-5. **核验并出 `result.json`**：`python3 scripts/gate.py --work /app/work --out /app/output --case /input/case.json`
-   → H/R/S 三层结论、`contract_mapping`、`case_status`、`document_structure`、逐项 `verification`；
-   同时用当次最终结果刷新每个合同字段对应的顶层 Markdown，避免残留 Tier-A 旧稿。
-6. **按 `verify_report.md` 局部修，最多一轮**：先修 H（阻断），再处理 R 中确有依据的语义问题与 S 中影响可读性的条目；
-   只改具名句子，不整篇重生；改完重跑第 4–5 步。仍有 H 时交付诚实 `partial`，不得为追求全绿反复重写，
-   不得以 `author_judgment` 绕过事实锚点。
-7. **交付前读回正文**：确认 `draft.json.tier == B`、四部分齐全、所有引用在正文可见、无示例/说明文字混入、
-   合同字段文件与当次正文一致。只有时间或模型调用确实不可用时才保留 Tier-A，并在
-   `uncertainties` 明确写 `tier_b_not_completed` 及原因；不得静默把兜底稿冒充正式稿。
-8. **写清边界**：`status`/`case_status` 由校验决定；不确定项、冲突、人工确认项逐条落盘。
+   `python3 scripts/export_draft.py --work /app/work --out /app/output --case /input/case.json`，
+   再运行 `python3 scripts/gate.py --work /app/work --out /app/output --case /input/case.json`。
+   compose 继承锚点、路线和贡献指针，并将引用渲染到正文。
+5. **按 `verify_report.md` 局部修，最多一轮**：先修 H，再处理有依据的 R/S 项；只改具名句子，
+   改完重跑 compose、export、gate。仍有 H 时交付诚实 `partial`，不以 `author_judgment` 绕过锚点。
+6. **交付前读回结果**：确认四部分齐全、引用在正文可见、合同字段文件与当次正文一致、
+   `case_id` 原样保留；不把示例或说明文字混入正文。
+7. **写清边界**：`status`/`case_status` 由校验决定；不确定项、冲突、人工确认项逐条落盘。
 
-一键命令只用于第 2 步的**早期兜底与证据包生成**，不是 Agent 已完成正式任务的判据：
+一键主流程沿用已获有效最高分的 v1.5.0 调用形态；v1.9.0 保留后续防御性修复，但不要求
+为了形式上的两遍制反复调用模型：
 
 ```bash
 python3 scripts/run_all.py --input /input --work /app/work --out /app/output \
-        --case /input/case.json --force-tier-a --budget-s 780
+        --case /input/case.json --budget-s 780
 ```
 
 ## Validation
@@ -210,7 +206,7 @@ PY
 
 ## Version
 
-- 版本 `1.8.0`；依赖 Python ≥3.9；PDF 后端 `pymupdf` → `pdfplumber` → `pypdf`；OCR 可选（默认关）。
+- 版本 `1.9.0`；依赖 Python ≥3.9；PDF 后端 `pymupdf` → `pdfplumber` → `pypdf`；OCR 可选（默认关）。
 - 无网络依赖、无模型 API 调用（模型由调用它的 Agent 提供）。
 - 目录：`scripts/`（编排 + 版面内核 + 参考文献按栏重抽 + 共用库）、`resources/`（字段字典、引用风格、
   四部分骨架、分组维度、反模式词表）、`examples/`（**合成**示例）、`docs/`（USAGE/METHOD/QA/LIMITS/

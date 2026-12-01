@@ -1,4 +1,4 @@
-# intro-related-work v1.8.0 — 提交包说明
+# intro-related-work v1.9.0 — 提交包说明
 
 公开仓库：https://github.com/wrunze325-dot/intro-related-work-skill （发布提交 `39c9895`；后续提交以 Git 历史为准）。
 
@@ -16,31 +16,21 @@
 | `docs/` | USAGE / METHOD / QA / LIMITS / SELFTEST / GAIN |
 | `tests/selftest_report.json` | 54 项机器自测的原始报告 |
 
-## 正式任务的两遍制
+## 主流程与可选增强
 
 ```bash
-# 第一遍：保存早期可交付稿并生成证据包
 python3 /skills/weekly-skill/scripts/run_all.py \
   --input /input --work /app/work --out /app/output \
-  --case /input/case.json --force-tier-a --budget-s 780
+  --case /input/case.json --budget-s 780
 ```
 
-Agent 随后完整阅读 `/app/work/evidence_pack.md`，自由成稿到 `/app/work/agent_draft.md`。只写研究背景、相关工作、研究空白、贡献四个部分；事实句后挂 `⟦K001⟧`，涉及他人工作时挂 `⟦K001@R03⟧`。
+该命令完成解析、论断准入、成稿、导出与核验，恢复有效最高分 v1.5.0 的一键调用形态。模型可用时，Agent 可阅读 `/app/work/evidence_pack.md`，写一次 `/app/work/agent_draft.md`，再运行 compose、export、gate 完成 Tier-B 增强；不得为形式上的两遍制反复整篇重生。
 
-```bash
-# 第二遍：读回 Agent 正文、生成可见引用、导出终稿并复核
-python3 /skills/weekly-skill/scripts/compose.py --work /app/work
-python3 /skills/weekly-skill/scripts/export_draft.py \
-  --work /app/work --out /app/output --case /input/case.json
-python3 /skills/weekly-skill/scripts/gate.py \
-  --work /app/work --out /app/output --case /input/case.json
-```
-
-解析、准入、导出与核验均为确定性本地脚本，不调用模型；模型预算集中用于 Tier-B 成稿和局部修订。快速预览可只跑 Tier-A，但正式任务不得静默省略 Tier-B。
+解析、准入、导出与核验均为确定性本地脚本，不调用模型；防御性类型检查、合同字段冲突处理和失败落盘保持启用。
 
 ## 自测证据（不是平台案例成绩）
 
-- 完整回归 **54/54**：37 项正向 + 17 项缺陷注入，10.87 s；干净合成稿 H0 / R1 / S0。
+- 完整回归 **54/54**：37 项正向 + 17 项缺陷注入，10.18 s；干净合成稿 H0 / R1 / S0。
 - 独立红队脚本对 v1.7.0 找到 5 个可复现突破；修复后以同一脚本复测 v1.8.0，**9/9 防线通过**。
 - 每次 `result.json` 含五维 16 点 `rubric_selfcheck`；未做基础 Agent 对照的质量增益明确标为 `not_measured`。
 - 新增错误 JSON 类型、合同名冲突、子步骤失败与陈旧结果隔离测试。

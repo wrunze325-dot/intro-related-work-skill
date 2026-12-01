@@ -1,6 +1,6 @@
 {
  "schema": "intro-related-work/selftest/v1",
- "generated_at": "2026-12-01T12:48:39+0800",
+ "generated_at": "2026-12-01T21:59:19+0800",
  "material": "examples/sample_source.md、agent_draft.example.md、factsheet.example.md（均为合成材料，不是固定案例）",
  "pipeline": {
   "rc": 0,
@@ -628,6 +628,6 @@
   "review": 1,
   "style": 0
  },
- "seconds": 10.87,
+ "seconds": 10.18,
  "note": "自测证明「规则会触发」，不证明「语义核验可靠」。转述是否等价、分组是否符合领域共识、空白是否成立，仍需人工。"
 }

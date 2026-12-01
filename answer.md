@@ -40,7 +40,7 @@ python3 scripts/gate.py --work /app/work --out /app/output --case /input/case.js
 | 可靠体验·异常处理 3 | 已实现并实测 | 错误 JSON 类型有诊断、合同名冲突不覆盖、子步骤失败落盘、空材料 failed、无效草稿有界回退；见 Failure modes |
 | 生态贡献·文档完整性 3 | 已提供 | `README.md`、USAGE、METHOD、QA、LIMITS、SELFTEST、GAIN；含依赖、版本、适用范围和维护入口 |
 | 生态贡献·资源可复用性 4 | 已提供 | 15 个 Python 脚本、5 个资源文件、合成 fixture 与 17 类缺陷注入均可复用 |
-| 生态贡献·分享推广价值 3 | 本地材料，不虚构推广 | `examples/README.md` 与公开论文验证记录；未添加无法核验的 GitHub 加分叙述 |
+| 生态贡献·分享推广价值 3 | 公开仓库与本地材料 | [GitHub：intro-related-work-skill](https://github.com/wrunze325-dot/intro-related-work-skill) 提供完整 v1.8.0；含合成示例、公开论文验证和失败分析，不声称必然加分 |
 
 ## 本版相对 v1.5.0 的实质变化
 
@@ -58,7 +58,7 @@ python3 scripts/gate.py --work /app/work --out /app/output --case /input/case.js
 
 | 验证 | 实测结果 |
 |---|---|
-| 合成完整论文完整回归 | **54/54 通过**（37 项正向 + 17 项缺陷注入），7.93 s；干净稿 H0 / R1 / S0 |
+| 合成完整论文完整回归 | **54/54 通过**（37 项正向 + 17 项缺陷注入），10.87 s；干净稿 H0 / R1 / S0 |
 | 独立红队复测 | **9/9 防线通过**；v1.7.0 的 5 个可复现突破均关闭，4 个既有防线未回退 |
 | 六种 `output_contract` 结构 | list / required / fields-as-keys / properties / nested / 中文字段名均全部 satisfied，`case_status=complete` |
 | 可靠性与映射 | 16 点映射无空证据、质量增益为 not_measured；重复读回一致；无效草稿回退；空材料 failed |

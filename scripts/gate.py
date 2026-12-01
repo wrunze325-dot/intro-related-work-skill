@@ -854,9 +854,10 @@ def build_rubric_selfcheck(result):
         item("ecosystem.resources", "生态贡献", "资源可复用性4", "available",
              ["scripts/", "resources/", "examples/", "tests/selftest_report.json"],
              "脚本、字段字典、模板、合成 fixture 和缺陷注入均可复跑。"),
-        item("ecosystem.sharing", "生态贡献", "分享推广价值3", "local_examples_only",
-             ["examples/README.md", "docs/GAIN.md", "answer.md"],
-             "含合成示例及公开论文验证叙述；未声称 GitHub 或平台推广加分。"),
+        item("ecosystem.sharing", "生态贡献", "分享推广价值3", "public_repository",
+             ["https://github.com/wrunze325-dot/intro-related-work-skill",
+              "examples/README.md", "docs/GAIN.md", "answer.md"],
+             "公开仓库提供完整 Skill、合成示例、失败分析与复跑入口；不据此声称平台必然加分。"),
     ]
 
 

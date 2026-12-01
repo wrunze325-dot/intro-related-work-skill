@@ -1,5 +1,7 @@
 # intro-related-work v1.8.0 — 提交包说明
 
+公开仓库：https://github.com/wrunze325-dot/intro-related-work-skill （发布提交 `39c9895`；后续提交以 Git 历史为准）。
+
 本目录是参赛 Skill 本体，不是固定案例的预制答案。平台将本目录安装为 `/skills/weekly-skill`，读取实际 `/input/case.json`、`task.md` 与论文材料，产物写 `/app/output/result.json`。
 
 ## 目录
@@ -38,7 +40,7 @@ python3 /skills/weekly-skill/scripts/gate.py \
 
 ## 自测证据（不是平台案例成绩）
 
-- 完整回归 **54/54**：37 项正向 + 17 项缺陷注入，7.93 s；干净合成稿 H0 / R1 / S0。
+- 完整回归 **54/54**：37 项正向 + 17 项缺陷注入，10.87 s；干净合成稿 H0 / R1 / S0。
 - 独立红队脚本对 v1.7.0 找到 5 个可复现突破；修复后以同一脚本复测 v1.8.0，**9/9 防线通过**。
 - 每次 `result.json` 含五维 16 点 `rubric_selfcheck`；未做基础 Agent 对照的质量增益明确标为 `not_measured`。
 - 新增错误 JSON 类型、合同名冲突、子步骤失败与陈旧结果隔离测试。
